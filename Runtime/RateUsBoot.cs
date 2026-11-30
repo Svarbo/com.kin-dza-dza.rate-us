@@ -1,13 +1,12 @@
+using UnityEngine;
 using System.Collections;
 using System.Threading.Tasks;
-using UnityEngine;
 
 namespace KinDzaDza.RateUs
 {
     public class RateUsBoot : MonoBehaviour
     {
         [SerializeField] private RateUsPopup _rateUsPopup;
-        [SerializeField] private RateUsPopupTimer _rateUsPopupTimer;
         [SerializeField] private Store _store;
         [SerializeField] private string _serverPath = "gamesrtkbd.tech";
 
@@ -31,6 +30,8 @@ namespace KinDzaDza.RateUs
                 }
 
                 RateUsConfig config = getConfigTask.Result;
+
+                yield return SheetRemoteConfigs.Initialize(_rateUsConfigProvider);
 
                 _rateUsPopup.Construct(config.StoreLink, _store, config.TriggerTimeSeconds);
             }
